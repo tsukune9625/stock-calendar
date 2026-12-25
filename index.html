@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ダウンロード記録カレンダー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="prev" aria-label="前の月">‹</button>
+  <h1 id="title"></h1>
+  <button id="next" aria-label="次の月">›</button>
+  <button id="today">今月</button>
+  <span id="status" role="status"></span>
+  <button id="auth">Googleでログイン</button>
+</header>
+<main id="app" hidden>
+  <div id="week"><b>月</b><b>火</b><b>水</b><b>木</b><b>金</b><b class="sat">土</b><b class="sun">日</b></div>
+  <div id="grid"></div>
+  <dl id="summary"></dl>
+  <label>今月のメモ<textarea id="monthMemo" rows="4" maxlength="5000"></textarea></label>
+  <p>
+    <button id="export">バックアップを保存</button>
+    <button id="import">バックアップから復元</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </p>
+</main>
+<dialog id="dialog">
+  <form method="dialog" id="form">
+    <h2 id="dayTitle"></h2>
+    <label class="video">動画DL数<input name="video" type="number" min="0" step="1" inputmode="numeric"></label>
+    <label class="image">画像DL数<input name="image" type="number" min="0" step="1" inputmode="numeric"></label>
+    <output id="total"></output>
+    <label>売上金額（ドル）<input name="sales" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="check"><input name="videoRecord" type="checkbox">動画の記録更新</label>
+    <label class="check"><input name="imageRecord" type="checkbox">画像の記録更新</label>
+    <label>メモ<textarea name="memo" rows="3" maxlength="2000"></textarea></label>
+    <p><button value="save">保存</button> <button value="cancel" formnovalidate>閉じる</button> <button value="delete" formnovalidate id="del">削除</button></p>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
