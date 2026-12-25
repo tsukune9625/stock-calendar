@@ -38,7 +38,13 @@ function render() {
     b.onclick = () => open(date);
     $("grid").append(b);
   }
-  $("summary").innerHTML = [["動画DL", sum.video], ["画像DL", sum.image], ["合計DL", sum.video + sum.image], ["売上", money(sum.cents)]]
+  const bonus = m === 8 ? num(months[key]?.fireflyCents) : null;
+  sum.cents += bonus || 0;
+  $("bonusBox").hidden = m !== 8;
+  const input = $("bonus");
+  if (input.dataset.key !== key || document.activeElement !== input) input.value = bonus == null ? "" : (bonus / 100).toFixed(2);
+  input.dataset.key = key;
+  $("summary").innerHTML = [["動画DL", sum.video], ["画像DL", sum.image], ["合計DL", sum.video + sum.image], [bonus ? "売上（ボーナス込み）" : "売上", money(sum.cents)]]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   const memo = $("monthMemo");
   if (memo.dataset.key !== key || document.activeElement !== memo) memo.value = months[key]?.memo || "";
@@ -75,7 +81,12 @@ form.onsubmit = e => {
     else e.preventDefault();
   }
 };
-$("monthMemo").oninput = e => F.setDoc(ref("months", e.target.dataset.key), { memo: e.target.value }).catch(fail);
+$("monthMemo").oninput = e => F.setDoc(ref("months", e.target.dataset.key), { memo: e.target.value }, { merge: true }).catch(fail);
+$("bonus").onchange = e => {
+  if (!e.target.reportValidity()) return;
+  const cents = e.target.value === "" ? null : Math.round(e.target.value * 100);
+  F.setDoc(ref("months", e.target.dataset.key), { fireflyCents: cents }, { merge: true }).catch(fail);
+};
 
 const move = n => { shown = new Date(shown.getFullYear(), shown.getMonth() + n, 1); render(); };
 $("prev").onclick = () => move(-1);
