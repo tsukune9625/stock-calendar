@@ -29,3 +29,4 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:10px}
  .video::before{content:"動"}.image::before{content:"画"}
  mark{font-size:.65rem;padding:0 1px}
 }
+#grid button.off{background:#ffe8ee}

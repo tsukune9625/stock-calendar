@@ -17,6 +17,24 @@ const fail = e => alert("保存・同期に失敗しました：" + e.message);
 const num = v => v === "" || v == null || !(Number(v) >= 0) ? null : Number(v);
 const money = c => "$" + (c / 100).toFixed(2);
 
+// 日本の祝日（2022年以降の祝日法。春分・秋分は計算による）
+function isHoliday(date) {
+  const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+  const nthMon = n => date.getDay() === 1 && Math.ceil(d / 7) === n;
+  const eq = base => Math.floor(base + 0.242194 * (y - 1980)) - Math.floor((y - 1980) / 4);
+  return ["1-1", "2-11", "2-23", "4-29", "5-3", "5-4", "5-5", "8-11", "11-3", "11-23"].includes(`${m}-${d}`)
+    || (m === 1 && nthMon(2)) || (m === 7 && nthMon(3)) || (m === 9 && nthMon(3)) || (m === 10 && nthMon(2))
+    || (m === 3 && d === eq(20.8431)) || (m === 9 && d === eq(23.2488));
+}
+function isOff(date) {
+  const day = date.getDay();
+  if (day === 0 || day === 6 || isHoliday(date)) return true;
+  const near = n => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+  if (isHoliday(near(-1)) && isHoliday(near(1))) return true; // 国民の休日
+  for (let n = -1; isHoliday(near(n)); n--) if (near(n).getDay() === 0) return true; // 振替休日
+  return false;
+}
+
 function render() {
   const y = shown.getFullYear(), m = shown.getMonth(), key = monthKey();
   $("title").textContent = `${y}年${m + 1}月`;
@@ -35,6 +53,7 @@ function render() {
       <span>${c == null ? "" : money(c)}</span>
       <span>${r.videoRecord ? "<mark>★動画</mark>" : ""}${r.imageRecord ? "<mark>★画像</mark>" : ""}</span>`;
     if (date === ymd(new Date())) b.className = "now";
+    else if (isOff(new Date(y, m, d))) b.className = "off";
     b.onclick = () => open(date);
     $("grid").append(b);
   }
