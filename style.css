@@ -1,6 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap');
 :root{--video:#1b7f4b;--image:#2563c9;--line:#d9dde3}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:1100px;padding:12px;font-family:system-ui,"Hiragino Sans",sans-serif;color:#1d2129;background:#fff;font-variant-numeric:tabular-nums}
+body{margin:0 auto;max-width:1100px;padding:12px;font-family:"Montagu Slab",system-ui,"Hiragino Sans",sans-serif;color:#1d2129;background:#fff;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 h1{font-size:1.4rem;margin:0}
