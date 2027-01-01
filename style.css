@@ -44,3 +44,4 @@ header button,#app>p button{background:rgba(255,255,255,.8)}
 #app>label input,#app>label textarea{background:rgba(255,255,255,.75)}
 @media(max-width:600px){header,#summary,#app>label{padding:6px}#week{padding:4px 0}}
 @media(orientation:landscape){body::before{background-color:#17297f;background-image:url(bg-wide.jpg)}}
+@media(max-width:600px){body{padding-top:calc(env(safe-area-inset-top,0px) + 32px)}header{padding:14px 8px}}
