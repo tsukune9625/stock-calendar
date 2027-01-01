@@ -30,3 +30,15 @@ dialog{width:min(420px,94vw);border:1px solid var(--line);border-radius:10px}
  mark{font-size:.65rem;padding:0 1px}
 }
 #grid button.off{background:#ffe8ee}
+
+/* 背景画像と半透明のパネル */
+body{background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#a9a4d6 url(bg.jpg) center/cover no-repeat}
+header,#summary,#app>label,#week{background:rgba(255,255,255,.7);border-radius:10px;padding:8px}
+#summary{border:0}
+header button,#app>p button{background:rgba(255,255,255,.8)}
+#grid button{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.85)}
+#grid button.off{background:rgba(255,222,233,.72)}
+#grid button.now{background:rgba(255,246,190,.88);border-color:#1d2129}
+#app>label input,#app>label textarea{background:rgba(255,255,255,.75)}
+@media(max-width:600px){header,#summary,#app>label{padding:6px}#week{padding:4px 0}}
